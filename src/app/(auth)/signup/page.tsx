@@ -21,6 +21,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { signUp, signInWithGoogle } from "@/lib/firebase/auth";
 import { Loader2, Mail, Lock, UserPlus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { APP_NAME } from "@/lib/constants";
 
 const signupFormSchema = z.object({
   email: z.string().email("Invalid email address."),
@@ -53,7 +54,7 @@ export default function SignupPage() {
     try {
       await signUp({ email: data.email, password: data.password });
       toast({ title: "Sign Up Successful", description: "Welcome! Please log in." });
-      router.push("/dashboard"); // Or /auth/login if you want them to log in explicitly
+      router.push("/dashboard"); 
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -88,7 +89,7 @@ export default function SignupPage() {
     <Card className="w-full max-w-md shadow-xl">
       <CardHeader className="text-center">
         <CardTitle className="text-3xl font-headline">Create an Account</CardTitle>
-        <CardDescription>Join Verbal Bridge to improve your communication.</CardDescription>
+        <CardDescription>Join {APP_NAME} to improve your communication.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <Form {...form}>
@@ -153,7 +154,7 @@ export default function SignupPage() {
         </Button>
         <p className="text-center text-sm text-muted-foreground">
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-primary hover:underline">
+          <Link href="/" className="font-medium text-primary hover:underline">
             Log in
           </Link>
         </p>

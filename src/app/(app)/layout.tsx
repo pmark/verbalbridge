@@ -72,7 +72,7 @@ function AppSidebar() {
       icon: isLocked ? Lock : item.icon,
       label: isLocked ? `${item.label} (Premium)` : item.label,
       disabled: isLocked,
-      href: isLocked && item.href !== '/premium' ? '/premium' : item.href, // Redirect locked to premium page
+      href: isLocked && item.href !== '/premium' ? '/premium' : item.href, 
     };
   });
 
@@ -122,7 +122,7 @@ function UserNav() {
     try {
       await signOut();
       toast({ title: "Logged Out", description: "You have been successfully logged out." });
-      router.push('/login'); // Corrected path
+      router.push('/'); 
     } catch (error) {
       toast({ variant: "destructive", title: "Logout Failed", description: "Could not log you out. Please try again." });
     }
@@ -187,14 +187,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isLoading && !firebaseUser) {
-      router.push('/login'); // Corrected path
+      router.push('/'); 
     }
   }, [firebaseUser, isLoading, router]);
 
-  // Gating for premium features
    useEffect(() => {
     if (!isLoading && user) { 
-      const currentNavItem = baseNavItems.find(item => pathname.startsWith(item.href) && item.href !== '/dashboard' && item.href !== '/'); // Ensure dashboard isn't incorrectly gated
+      const currentNavItem = baseNavItems.find(item => pathname.startsWith(item.href) && item.href !== '/dashboard' && item.href !== '/');
       if (currentNavItem?.premium && !user.isPremium) {
         toast({
           title: "Premium Feature",
@@ -218,7 +217,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
           <SidebarTrigger className="md:hidden" />
           <div className="flex-1">
-            {/* Optional: Breadcrumbs or page title can go here */}
           </div>
           <ThemeToggle />
           <UserNav />
