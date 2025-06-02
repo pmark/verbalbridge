@@ -1,7 +1,6 @@
-import { redirect } from 'next/navigation';
 
 export default function HomePage() {
-  redirect('/dashboard');
-  // The redirect function throws an error, so execution stops here.
-  // No need to return null or an empty fragment.
+  // This page should not be reached if the redirect in next.config.ts is working.
+  // Returning null to make it a valid component.
+  return null;
 }
