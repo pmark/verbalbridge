@@ -183,6 +183,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { firebaseUser, isLoading, user } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const { toast } = useToast(); // Initialize toast here
 
   useEffect(() => {
     if (!isLoading && !firebaseUser) {
