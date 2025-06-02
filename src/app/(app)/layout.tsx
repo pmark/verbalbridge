@@ -122,14 +122,14 @@ function UserNav() {
     try {
       await signOut();
       toast({ title: "Logged Out", description: "You have been successfully logged out." });
-      router.push('/auth/login');
+      router.push('/login'); // Corrected path
     } catch (error) {
       toast({ variant: "destructive", title: "Logout Failed", description: "Could not log you out. Please try again." });
     }
   };
 
-  if (!firebaseUser) { // Or !user if you prefer waiting for Firestore profile
-    return null; // Or login button, but AppLayout handles redirect
+  if (!firebaseUser) { 
+    return null; 
   }
 
   return (
@@ -183,18 +183,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { firebaseUser, isLoading, user } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const { toast } = useToast(); // Initialize toast here
+  const { toast } = useToast(); 
 
   useEffect(() => {
     if (!isLoading && !firebaseUser) {
-      router.push('/auth/login');
+      router.push('/login'); // Corrected path
     }
   }, [firebaseUser, isLoading, router]);
 
   // Gating for premium features
    useEffect(() => {
-    if (!isLoading && user) { // Check user, not just firebaseUser, to ensure isPremium is loaded
-      const currentNavItem = baseNavItems.find(item => pathname.startsWith(item.href) && item.href !== '/dashboard');
+    if (!isLoading && user) { 
+      const currentNavItem = baseNavItems.find(item => pathname.startsWith(item.href) && item.href !== '/dashboard' && item.href !== '/'); // Ensure dashboard isn't incorrectly gated
       if (currentNavItem?.premium && !user.isPremium) {
         toast({
           title: "Premium Feature",
@@ -208,8 +208,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
 
   if (isLoading || !firebaseUser) {
-    // AuthProvider already shows a loader, or this will show if navigation happens too fast.
-    // Or you could return a full-page loader here.
     return null; 
   }
   
