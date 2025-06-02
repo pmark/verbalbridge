@@ -1,4 +1,26 @@
+
 import type { CommunicationStyle, IssueType, PreferredChannel } from "@/lib/constants";
+
+export interface UserCredentials {
+  email: string;
+  password?: string; // Password might not be needed for Google Sign-In display
+}
+
+export interface UserSignupCredentials extends UserCredentials {
+  password_confirmation?: string; // Example if you add password confirmation
+}
+
+// Represents the user profile stored in Firestore
+export interface AppUser {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  photoURL?: string | null; // If you store it from Google Sign-In
+  isPremium: boolean;
+  createdAt?: string; // ISO date string
+  // You can add more app-specific user preferences here
+}
+
 
 export interface CommunicationPreferencesData {
   style: CommunicationStyle | "";
