@@ -1,4 +1,6 @@
 
+"use client";
+
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
