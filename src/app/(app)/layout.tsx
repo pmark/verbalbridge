@@ -1,3 +1,4 @@
+
 "use client"; // This layout uses client-side hooks from SidebarProvider
 
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import {
   LayoutDashboard,
   Users,
   Settings as SettingsIcon,
+  Star, // Added Star icon
 } from 'lucide-react';
 
 import {
@@ -47,6 +49,7 @@ const navItems = [
   { href: '/emotional-analyzer', label: 'Emotional Analyzer', icon: BrainCircuit },
   { href: '/incident-tracking', label: 'Incident Journal', icon: ClipboardList },
   { href: '/profiles', label: 'Profiles', icon: Users },
+  { href: '/premium', label: 'Go Premium', icon: Star }, // New premium navigation item
 ];
 
 function AppSidebar() {
